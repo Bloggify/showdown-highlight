@@ -86,6 +86,8 @@ let converter = new showdown.Converter({
         pre: true
         // Whether to use hljs' auto language detection, default is true
     ,   auto_detection: true
+        // Whether to add a copy button to the code blocks, default is false
+    ,   copy_button: false
     })]
 });
 
@@ -168,6 +170,17 @@ language specified.
 ```js
 let converter = new showdown.Converter({
     extensions: [showdownHighlight({ auto_detection: false })]
+})
+```
+
+To add a copy button to each highlighted code block, set the `copy_button`
+option to `true` (or to a string, used as the button label). The button
+has the `showdown-highlight-copy` class, so you can style it as you like,
+and copies the code to the clipboard when clicked.
+
+```js
+let converter = new showdown.Converter({
+    extensions: [showdownHighlight({ copy_button: true })]
 })
 ```
 

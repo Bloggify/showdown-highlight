@@ -75,4 +75,25 @@ sayHello("Hello World", "Johnny");
             .includes('hljs'))
             .toEqual(false)
     })
+
+    t.should("not add a copy button by default", () => {
+        t.expect(converter
+            .makeHtml(CODEBLOCK_WITH_LANGUAGE)
+            .includes('showdown-highlight-copy'))
+            .toEqual(false)
+    })
+
+    t.should("add a copy button when copy_button is enabled", () => {
+        const html = new showdown.Converter({
+            extensions: [showdownHighlight({ copy_button: true, pre: true })]
+        }).makeHtml(CODEBLOCK_WITH_LANGUAGE)
+        t.expect(/<pre class="js language-js"><button type="button" class="showdown-highlight-copy"[^>]*>Copy<\/button><code class="hljs js language-js">/.test(html)).toEqual(true)
+    })
+
+    t.should("support a custom copy button label", () => {
+        const html = new showdown.Converter({
+            extensions: [showdownHighlight({ copy_button: "Copy <code>" })]
+        }).makeHtml(CODEBLOCK_WITHOUT_LANGUAGE)
+        t.expect(html.includes('>Copy &#x3C;code&#x3E;</button><code class="hljs">')).toEqual(true)
+    })
 });

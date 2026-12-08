@@ -32,3 +32,14 @@ let converter = new showdown.Converter({
 })
 ```
 
+To add a copy button to each highlighted code block, set the `copy_button`
+option to `true` (or to a string, used as the button label). The button
+has the `showdown-highlight-copy` class, so you can style it as you like,
+and copies the code to the clipboard when clicked.
+
+```js
+let converter = new showdown.Converter({
+    extensions: [showdownHighlight({ copy_button: true })]
+})
+```
+
