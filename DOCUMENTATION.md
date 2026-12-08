@@ -2,7 +2,8 @@
 
 You can see below the API reference of this module.
 
-### `showdownHighlight()`
+### `showdownHighlight()` <sup><small><kbd>function</kbd></small></sup>
+
 Highlight the code in the showdown input.
 
 Examples:
@@ -21,10 +22,7 @@ let converter = new showdown.Converter({
 })
 ```
 
-If you want to disable language [auto detection](https://highlightjs.org/usage/)
-feature of hljs, change `auto_detection` flag as `false`. With this option
-turned off, `showdown-highlight` will not process any codeblocks with no
-language specified.
+If you want to disable language [auto detection](https://highlightjs.org/usage/) feature of hljs, change `auto_detection` flag as `false`. With this option turned off, `showdown-highlight` will not process any codeblocks with no language specified.
 
 ```js
 let converter = new showdown.Converter({
@@ -32,10 +30,7 @@ let converter = new showdown.Converter({
 })
 ```
 
-To add a copy button to each highlighted code block, set the `copy_button`
-option to `true` (or to a string, used as the button label). The button
-has the `showdown-highlight-copy` class, so you can style it as you like,
-and copies the code to the clipboard when clicked.
+To add a copy button to each highlighted code block, set the `copy_button` option to `true` (or to a string, used as the button label). The button has the `showdown-highlight-copy` class, so you can style it as you like, and copies the code to the clipboard when clicked.
 
 ```js
 let converter = new showdown.Converter({
